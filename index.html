@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pencils Up, Richmond</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --paper: #f5f0e8;
+  --cream: #ede8da;
+  --red: #c0392b;
+  --red-dark: #922b21;
+  --amber: #d4890a;
+  --muted: #6b6050;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 999; opacity: 0.5;
+}
+
+/* NAV */
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 48px; border-bottom: 3px double var(--ink);
+}
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 900; }
+.nav-brand em { font-style: italic; color: var(--red); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--red); color: #fff;
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 10px 18px; text-decoration: none; transition: background 0.15s;
+}
+.nav-cta:hover { background: var(--red-dark); }
+
+/* HERO */
+.hero { display: grid; grid-template-columns: 1fr 300px; border-bottom: 2px solid var(--ink); }
+.hero-left {
+  padding: 64px 56px; border-right: 1px solid var(--ink);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.kicker {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 24px;
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 8vw, 100px);
+  font-weight: 900; line-height: 0.9; letter-spacing: -0.025em; margin-bottom: 36px;
+}
+h1 em { font-style: italic; color: var(--red); }
+.deck {
+  font-size: 18px; line-height: 1.6; color: var(--muted);
+  border-top: 1.5px solid var(--ink); padding-top: 24px; margin-bottom: 28px;
+}
+.btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.hero-right {
+  background: var(--ink); display: flex; flex-direction: column;
+  justify-content: center; align-items: center; padding: 48px 32px; gap: 36px;
+}
+.counter { text-align: center; }
+.counter-n {
+  font-family: 'Playfair Display', serif; font-size: 72px;
+  font-weight: 900; color: var(--amber); line-height: 1; display: block;
+}
+.counter-l {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(245,240,232,0.45); margin-top: 8px; display: block;
+}
+.counter-g {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--amber); opacity: 0.7; margin-top: 8px; display: block;
+}
+.stats { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.stat { border-left: 3px solid var(--amber); padding-left: 14px; }
+.stat-n { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--paper); line-height: 1; }
+.stat-d { font-size: 11px; color: rgba(245,240,232,0.45); line-height: 1.4; margin-top: 3px; }
+
+/* TICKER */
+.ticker { background: var(--red); overflow: hidden; border-bottom: 2px solid var(--red-dark); padding: 9px 0; }
+.ticker-track { display: flex; white-space: nowrap; animation: tick 28s linear infinite; }
+.ticker-item {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.88); padding: 0 40px; flex-shrink: 0;
+}
+.ticker-item span { color: rgba(255,255,255,0.35); margin: 0 12px; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SHARED */
+.sec { padding: 72px 48px; border-bottom: 1px solid var(--ink); }
+.mono {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 36px;
+  display: flex; align-items: center; gap: 12px;
+}
+.mono::after { content: ''; flex: 1; height: 1px; background: var(--muted); opacity: 0.3; }
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 4vw, 54px); font-weight: 700;
+  line-height: 1.05; letter-spacing: -0.01em;
+}
+h2 em { font-style: italic; color: var(--red); }
+
+/* BUTTONS */
+.btn {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 14px 26px; cursor: pointer; text-decoration: none;
+  display: inline-block; transition: all 0.15s; border: 2px solid transparent;
+}
+.btn-r { background: var(--red); color: #fff; border-color: var(--red-dark); }
+.btn-r:hover { background: var(--red-dark); transform: translate(-2px,-2px); box-shadow: 3px 3px 0 var(--ink); }
+.btn-k { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-k:hover { background: var(--ink); color: var(--paper); transform: translate(-2px,-2px); box-shadow: 3px 3px 0 var(--red); }
+.btn-w { background: #fff; color: var(--red); border-color: #fff; }
+.btn-w:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* DEMANDS */
+.demands-wrap { background: var(--ink); padding: 72px 48px; border-bottom: 3px solid var(--red); }
+.demands-wrap .mono { color: var(--amber); }
+.demands-wrap .mono::after { background: var(--amber); opacity: 0.3; }
+.demands-wrap h2 { color: var(--paper); margin-bottom: 44px; }
+.demands-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(255,255,255,0.08); }
+.demand { background: var(--ink); padding: 26px 22px; border-bottom: 3px solid transparent; transition: border-color 0.2s; }
+.demand:hover { border-bottom-color: var(--amber); }
+.dn { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--amber); text-transform: uppercase; margin-bottom: 10px; display: block; }
+.dt { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--paper); line-height: 1.3; }
+
+/* PETITION */
+.petition-sec { background: var(--cream); padding: 72px 48px; border-bottom: 1px solid var(--ink); text-align: center; }
+.petition-sec h2 { margin-bottom: 12px; }
+.petition-sub { font-size: 16px; color: var(--muted); max-width: 440px; margin: 0 auto 36px; line-height: 1.6; }
+
+/* STORIES */
+.channels { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; background: var(--ink); margin-top: 40px; }
+.ch { background: var(--paper); padding: 26px 20px; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.15s; }
+.ch:hover, .ch.on { background: var(--cream); border-bottom-color: var(--red); }
+.ch-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+.ch-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.ch-note { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+.panel { display: none; margin-top: 28px; animation: fadeUp 0.3s ease; }
+.panel.on { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fi, .ta, .sfi, select.sfi {
+  background: var(--cream); border: none; border-bottom: 2px solid var(--ink);
+  padding: 13px 16px; font-family: 'Libre Baskerville', serif;
+  font-size: 14px; color: var(--ink); width: 100%; outline: none;
+}
+.fi::placeholder, .ta::placeholder, .sfi::placeholder { color: #a09080; }
+.fi:focus, .ta:focus, .sfi:focus { border-bottom-color: var(--red); }
+.ta { height: 140px; resize: vertical; line-height: 1.7; }
+select.sfi { appearance: none; cursor: pointer; }
+.toggle { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); cursor: pointer; }
+.toggle input { accent-color: var(--red); width: 15px; height: 15px; }
+
+.media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mcard { border: 2px solid var(--ink); padding: 26px; }
+.mbadge { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; background: var(--amber); color: var(--ink); padding: 3px 8px; display: inline-block; margin-bottom: 12px; }
+.mcard h4 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.mcard p { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+.steps { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+.steps li { font-family: 'DM Mono', monospace; font-size: 11px; display: flex; gap: 10px; align-items: flex-start; }
+.steps li b { background: var(--ink); color: var(--paper); font-size: 9px; padding: 2px 6px; flex-shrink: 0; margin-top: 1px; }
+.tip { background: var(--cream); border-left: 4px solid var(--amber); padding: 14px 18px; margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.social-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 28px; }
+.soc { border: 2px solid var(--ink); padding: 22px 18px; text-align: center; transition: all 0.15s; }
+.soc:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+.soc-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+.soc-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.soc-tip { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+.soc a { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; }
+.soc a:hover { color: var(--red); }
+.tags { background: var(--ink); padding: 18px 22px; margin-top: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.tags-lbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); }
+.tag { font-family: 'DM Mono', monospace; font-size: 12px; background: rgba(255,255,255,0.1); color: var(--paper); border: 1px solid rgba(255,255,255,0.15); padding: 5px 12px; cursor: pointer; transition: all 0.15s; }
+.tag:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+
+/* STORY WALL */
+.wall { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--ink); }
+.wall-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+.wall-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+.wall-count { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); }
+.wall-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.wcard { background: var(--cream); border: 1px solid #c8bfaa; padding: 18px; }
+.wtype { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--red); display: inline-block; }
+.wtext { font-style: italic; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+.wmeta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); border-top: 1px solid #c8bfaa; padding-top: 8px; }
+
+/* BOARD */
+.board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 40px; }
+.bcontacts { display: flex; flex-direction: column; gap: 2px; }
+.bc { background: var(--cream); padding: 13px 16px; border-left: 3px solid var(--ink); display: flex; justify-content: space-between; align-items: center; }
+.bc strong { display: block; font-size: 14px; }
+.bc span { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); }
+.bc a { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--red); text-decoration: none; flex-shrink: 0; }
+.sample { margin-top: 20px; padding: 16px 18px; background: var(--paper); border: 1px solid #c8bfaa; }
+.sample-lbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.sample-sub { font-size: 14px; font-style: italic; }
+.mtg { border-bottom: 1px solid var(--cream); padding: 13px 0; }
+.mtg:last-of-type { border-bottom: none; }
+.mtg-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--red); letter-spacing: 0.1em; text-transform: uppercase; }
+.mtg-title { font-size: 15px; font-weight: 700; margin: 3px 0 2px; }
+.mtg-note { font-size: 13px; color: var(--muted); }
+
+/* SIGNUP */
+.signup-sec { background: var(--red); padding: 72px 48px; }
+.signup-sec .mono { color: rgba(255,255,255,0.4); }
+.signup-sec .mono::after { background: rgba(255,255,255,0.2); }
+.signup-sec h2 { color: #fff; margin-bottom: 36px; }
+.signup-form { max-width: 540px; display: flex; flex-direction: column; gap: 12px; }
+.sfi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fnote { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: rgba(255,255,255,0.45); margin-top: 6px; }
+
+/* SHARE BAR */
+.sharebar { background: var(--cream); padding: 24px 48px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--ink); flex-wrap: wrap; }
+.sblbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.sbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.sbtn { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; padding: 9px 16px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; transition: all 0.15s; }
+.sbtn:hover { background: var(--ink); color: var(--paper); }
+.copy-row { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.copy-url { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); background: var(--paper); border: 1px solid #c8bfaa; padding: 8px 12px; min-width: 170px; }
+
+/* FOOTER */
+footer { padding: 22px 48px; border-top: 3px double var(--ink); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.fbrand { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; }
+.fbrand em { font-style: italic; color: var(--red); }
+.fnote-foot { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 0.1em; text-align: center; }
+.flinks { display: flex; gap: 18px; }
+.flinks a { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.flinks a:hover { color: var(--red); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--paper); padding: 13px 18px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; border-left: 3px solid var(--amber); z-index: 9999; transform: translateX(180%); transition: transform 0.3s ease; }
+.toast.on { transform: translateX(0); }
+
+/* FADE */
+.fade { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.fade.vis { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  nav { padding: 12px 20px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 40px 24px; border-right: none; border-bottom: 1px solid var(--ink); }
+  .hero-right { padding: 36px 24px; }
+  .sec, .demands-wrap, .petition-sec, .signup-sec { padding: 48px 24px; }
+  .demands-grid { grid-template-columns: 1fr 1fr; }
+  .two-col, .media-grid, .board-grid { grid-template-columns: 1fr; }
+  .channels, .social-grid { grid-template-columns: 1fr 1fr; }
+  .wall-grid { grid-template-columns: 1fr; }
+  .sharebar { padding: 18px 24px; }
+  footer { padding: 18px 24px; }
+  .sfi-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><em>Pencils Up,</em> Richmond</div>
+  <div class="nav-links">
+    <a href="#demands">Our Asks</a>
+    <a href="#stories">Share Your Story</a>
+    <a href="#board">Contact the Board</a>
+    <a href="#signup">Get Updates</a>
+  </div>
+  <a href="#petition" class="nav-cta">Sign the Petition →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="kicker">A Richmond Parent Campaign · #PencilsUpRVA</div>
+      <h1>Pencils<br>Up,<br><em>Richmond.</em></h1>
+    </div>
+    <div>
+      <p class="deck">Our kids spend all day on screens at school — then go home to more. The board can change what happens during school hours. Parents are who make that happen.</p>
+      <div class="btns">
+        <a href="#petition" class="btn btn-r">Sign the Petition</a>
+        <a href="#signup" class="btn btn-k">Stay Informed</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="counter">
+      <span class="counter-n" id="sig-count">0</span>
+      <span class="counter-l">Richmond Parents Have Signed</span>
+      <span class="counter-g">Goal: 500 signatures</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">9 hrs</div><div class="stat-d">avg daily screen time, teens</div></div>
+      <div class="stat"><div class="stat-n">LAUSD</div><div class="stat-d">passed hard limits — RPS can too</div></div>
+      <div class="stat"><div class="stat-n">60 sec</div><div class="stat-d">to sign and share</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Sign the Petition <span>◆</span> Share With RPS Parents <span>◆</span> Contact Your School Board <span>◆</span> Show Up. Speak Up. <span>◆</span> Pencils Up, Richmond <span>◆</span> #PencilsUpRVA <span>◆</span></span>
+    <span class="ticker-item">Sign the Petition <span>◆</span> Share With RPS Parents <span>◆</span> Contact Your School Board <span>◆</span> Show Up. Speak Up. <span>◆</span> Pencils Up, Richmond <span>◆</span> #PencilsUpRVA <span>◆</span></span>
+  </div>
+</div>
+
+<!-- DEMANDS -->
+<section class="demands-wrap fade" id="demands">
+  <div class="mono">Our Eight Asks</div>
+  <h2>Concrete. Achievable. Now.</h2>
+  <div class="demands-grid" style="margin-top:44px;">
+    <div class="demand"><span class="dn">01</span><div class="dt">No devices in K–2nd grade</div></div>
+    <div class="demand"><span class="dn">02</span><div class="dt">Enforceable screen limits by grade level</div></div>
+    <div class="demand"><span class="dn">03</span><div class="dt">End 1:1 device programs in elementary school</div></div>
+    <div class="demand"><span class="dn">04</span><div class="dt">Block YouTube, social media & gaming on school devices</div></div>
+    <div class="demand"><span class="dn">05</span><div class="dt">No devices at lunch, recess, or passing periods</div></div>
+    <div class="demand"><span class="dn">06</span><div class="dt">Weekly screen reports + real opt-out rights for parents</div></div>
+    <div class="demand"><span class="dn">07</span><div class="dt">Prioritize paper, textbooks & off-screen homework</div></div>
+    <div class="demand"><span class="dn">08</span><div class="dt">Independent review of all EdTech contracts</div></div>
+  </div>
+</section>
+
+<!-- PETITION -->
+<section class="petition-sec fade" id="petition">
+  <div class="mono">The Petition</div>
+  <h2>Add your name.<br>Send the signal.</h2>
+  <p class="petition-sub">An open letter to Superintendent Jason Kamras and the RPS School Board. Real families. Real asks. Under 60 seconds.</p>
+  <a href="#PETITION_LINK_HERE" class="btn btn-r" style="font-size:13px;padding:16px 36px;">✍️ Sign the Open Letter →</a>
+</section>
+
+<!-- STORIES -->
+<section class="sec fade" id="stories">
+  <div class="mono">Your Voice</div>
+  <h2>Tell us what you've<br><em>seen in the classroom.</em></h2>
+
+  <div class="channels">
+    <div class="ch on" onclick="switchCh('write',this)">
+      <span class="ch-icon">✍️</span>
+      <div class="ch-name">Write It</div>
+      <div class="ch-note">Submit a story</div>
+    </div>
+    <div class="ch" onclick="switchCh('video',this)">
+      <span class="ch-icon">🎥</span>
+      <div class="ch-name">Video</div>
+      <div class="ch-note">1–3 min from your phone</div>
+    </div>
+    <div class="ch" onclick="switchCh('audio',this)">
+      <span class="ch-icon">🎙️</span>
+      <div class="ch-name">Voice Memo</div>
+      <div class="ch-note">Record & email</div>
+    </div>
+    <div class="ch" onclick="switchCh('social',this)">
+      <span class="ch-icon">📲</span>
+      <div class="ch-name">Social Media</div>
+      <div class="ch-note">Tag us anywhere</div>
+    </div>
+  </div>
+
+  <!-- WRITE -->
+  <div class="panel on" id="panel-write">
+    <div class="two-col" id="write-form">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <input class="fi" type="text" id="s-name" placeholder="First name (leave blank to submit anonymously)">
+        <input class="fi" type="text" id="s-school" placeholder="Child's school">
+        <input class="fi" type="text" id="s-grade" placeholder="Grade level">
+        <input class="fi" type="email" id="s-email" placeholder="Email (optional)">
+        <label class="toggle"><input type="checkbox" id="s-public"> Share my story publicly on this site</label>
+        <label class="toggle"><input type="checkbox" id="s-board"> Include with our board submission</label>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <textarea class="ta" id="s-text" placeholder="What have you seen? A specific moment is more powerful than a general concern..."></textarea>
+        <button class="btn btn-r" onclick="submitStory()">Submit My Story →</button>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);line-height:1.5;">We review all submissions before publishing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="panel" id="panel-video">
+    <div class="media-grid">
+      <div class="mcard">
+        <span class="mbadge">Easiest</span>
+        <h4>Film & Email It</h4>
+        <p>Record on your phone, 1–3 minutes. Say your name, your child's school, your story.</p>
+        <ul class="steps">
+          <li><b>1</b> Open your camera and record</li>
+          <li><b>2</b> "I'm a parent at [school]…"</li>
+          <li><b>3</b> Email the file to us</li>
+        </ul>
+        <a href="mailto:stories@pencilsuprichmond.org?subject=Video Story" class="btn btn-k" style="font-size:10px;padding:10px 16px;">Email Your Video</a>
+      </div>
+      <div class="mcard">
+        <span class="mbadge">No File Size Limit</span>
+        <h4>Upload & Send a Link</h4>
+        <p>Google Drive, Dropbox, or YouTube (unlisted). Set to "Anyone with link" and paste below.</p>
+        <ul class="steps">
+          <li><b>1</b> Upload your video</li>
+          <li><b>2</b> Set to "Anyone with link"</li>
+          <li><b>3</b> Paste below and submit</li>
+        </ul>
+        <input class="fi" type="url" id="v-link" placeholder="Paste video link here..." style="margin-bottom:10px;">
+        <input class="fi" type="email" id="v-email" placeholder="Your email">
+        <button class="btn btn-r" onclick="submitVideo()" style="margin-top:10px;font-size:10px;padding:10px 16px;">Submit Link →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO -->
+  <div class="panel" id="panel-audio">
+    <div class="media-grid">
+      <div class="mcard">
+        <span class="mbadge">iPhone</span>
+        <h4>Voice Memos App</h4>
+        <p>Built into every iPhone. Record, then share to email in two taps.</p>
+        <ul class="steps">
+          <li><b>1</b> Open Voice Memos, hit record</li>
+          <li><b>2</b> Tap Done when finished</li>
+          <li><b>3</b> Tap recording → ··· → Share → Email</li>
+        </ul>
+        <a href="mailto:stories@pencilsuprichmond.org?subject=Voice Memo Story" class="btn btn-k" style="font-size:10px;padding:10px 16px;">Email Your Memo</a>
+      </div>
+      <div class="mcard">
+        <span class="mbadge">Android</span>
+        <h4>Any Recorder App</h4>
+        <p>Samsung Voice Recorder, Google Recorder, or any built-in app. Email the file when done.</p>
+        <ul class="steps">
+          <li><b>1</b> Open recorder, hit record</li>
+          <li><b>2</b> 60–90 seconds is plenty</li>
+          <li><b>3</b> Save and share via email</li>
+        </ul>
+        <a href="mailto:stories@pencilsuprichmond.org?subject=Audio Story" class="btn btn-k" style="font-size:10px;padding:10px 16px;">Email Your Audio</a>
+      </div>
+    </div>
+    <div class="tip">Start with: <em>"My name is [first name] and my child goes to [school]."</em> Then just describe what you've seen. No script needed.</div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="panel" id="panel-social">
+    <div class="social-grid">
+      <div class="soc">
+        <span class="soc-icon">𝕏</span>
+        <div class="soc-name">Twitter / X</div>
+        <p class="soc-tip">Tag @rvaschools and @jasonkamras. Threads of parent voices perform best.</p>
+        <a href="https://twitter.com/intent/tweet?text=Richmond+parents+are+pushing+RPS+to+reduce+screen+time.+%23PencilsUpRVA%0Ahttps%3A%2F%2Fpencilsuprichmond.org" target="_blank">Post on 𝕏 →</a>
+      </div>
+      <div class="soc">
+        <span class="soc-icon">📘</span>
+        <div class="soc-name">Facebook</div>
+        <p class="soc-tip">Share to your school's parent group and Richmond neighborhood pages.</p>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://pencilsuprichmond.org" target="_blank">Share on Facebook →</a>
+      </div>
+      <div class="soc">
+        <span class="soc-icon">📸</span>
+        <div class="soc-name">Instagram</div>
+        <p class="soc-tip">Film a Reel. Post a story. Tag @pencilsuprichmond.</p>
+        <a href="https://www.instagram.com" target="_blank">Post on Instagram →</a>
+      </div>
+      <div class="soc">
+        <span class="soc-icon">🏘️</span>
+        <div class="soc-name">Nextdoor</div>
+        <p class="soc-tip">Post in Bellevue, Northside, Church Hill, The Fan — wherever you are.</p>
+        <a href="https://www.nextdoor.com" target="_blank">Post on Nextdoor →</a>
+      </div>
+      <div class="soc">
+        <span class="soc-icon">🎵</span>
+        <div class="soc-name">TikTok</div>
+        <p class="soc-tip">60 seconds: "Here's what my kid's school day actually looks like."</p>
+        <a href="https://www.tiktok.com" target="_blank">Post on TikTok →</a>
+      </div>
+      <div class="soc">
+        <span class="soc-icon">💬</span>
+        <div class="soc-name">Email Your Network</div>
+        <p class="soc-tip">A personal email from someone they know converts better than any ad.</p>
+        <a href="mailto:?subject=RPS parents organizing on screen time&body=I just signed this petition for RPS. Takes 60 seconds: https://pencilsuprichmond.org">Send to a Friend →</a>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tags-lbl">Copy a hashtag</span>
+      <span class="tag" onclick="copyTag('#PencilsUpRVA')">#PencilsUpRVA</span>
+      <span class="tag" onclick="copyTag('#RPSscreens')">#RPSscreens</span>
+      <span class="tag" onclick="copyTag('#ScreensDownRPS')">#ScreensDownRPS</span>
+      <span class="tag" onclick="copyTag('#RichmondParents')">#RichmondParents</span>
+      <span class="tag" onclick="copyTag('#RVAschools')">#RVAschools</span>
+    </div>
+  </div>
+
+  <!-- WALL -->
+  <div class="wall">
+    <div class="wall-head">
+      <div class="wall-title">Parent Voices</div>
+      <div class="wall-count" id="wall-count">3 stories shared</div>
+    </div>
+    <div class="wall-grid" id="wall-grid">
+      <div class="wcard">
+        <div class="wtype"><span class="dot"></span> Written</div>
+        <p class="wtext">"My third-grader came home and said he'd watched three YouTube videos during 'reading time.' I had no idea."</p>
+        <div class="wmeta">Parent · Holton Elementary · 3rd grade</div>
+      </div>
+      <div class="wcard">
+        <div class="wtype"><span class="dot"></span> Written</div>
+        <p class="wtext">"We switched schools last year partly because of this. No Chromebooks below 5th grade at her new school. The difference in her focus has been immediate."</p>
+        <div class="wmeta">Parent · Westover Hills · 4th grade</div>
+      </div>
+      <div class="wcard">
+        <div class="wtype"><span class="dot"></span> Written</div>
+        <p class="wtext">"The teacher told me the EdTech platform they're required to use is basically Roblox with a math skin. The school knows and hasn't acted."</p>
+        <div class="wmeta">Anonymous · RPS Middle School</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section class="sec fade" id="board">
+  <div class="mono">Contact the Board</div>
+  <h2>They work for us.<br>Let them know.</h2>
+  <div class="board-grid">
+    <div>
+      <div class="bcontacts">
+        <div class="bc"><div><strong>Jason Kamras</strong><span>Superintendent, Richmond Public Schools</span></div><a href="mailto:superintendent@rvaschools.net">Email →</a></div>
+        <div class="bc"><div><strong>RPS School Board</strong><span>Full board — all members</span></div><a href="https://www.rvaschools.net/schoolboard" target="_blank">Contact →</a></div>
+        <div class="bc"><div><strong>Your Ward Rep</strong><span>Find your board member by ward</span></div><a href="https://www.rvaschools.net/schoolboard" target="_blank">Find Mine →</a></div>
+      </div>
+      <div class="sample">
+        <div class="sample-lbl">Sample subject line</div>
+        <div class="sample-sub">"Requesting RPS Action on Student Screen Time Limits"</div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px;">Public comment is open at every regular board meeting. Two minutes at the microphone carries more weight than a hundred emails. Check rvaschools.net for current dates.</p>
+      <div class="mtg"><div class="mtg-date">Confirm at rvaschools.net</div><div class="mtg-title">Regular Board Meeting</div><div class="mtg-note">George Wythe High School · 6:00 PM · Public comment open</div></div>
+      <div class="mtg"><div class="mtg-date">Confirm at rvaschools.net</div><div class="mtg-title">Regular Board Meeting</div><div class="mtg-note">George Wythe High School · 6:00 PM · Public comment open</div></div>
+      <div class="mtg"><div class="mtg-date">Confirm at rvaschools.net</div><div class="mtg-title">Regular Board Meeting</div><div class="mtg-note">George Wythe High School · 6:00 PM · Public comment open</div></div>
+      <a href="https://www.rvaschools.net" target="_blank" class="btn btn-k" style="margin-top:18px;font-size:10px;padding:10px 16px;">Full Board Calendar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup-sec fade" id="signup">
+  <div class="mono">Stay Connected</div>
+  <h2>Get updates.<br>Know when to show up.</h2>
+  <div class="signup-form" id="signup-form">
+    <div class="sfi-row">
+      <input class="sfi" type="text" id="su-first" placeholder="First name">
+      <input class="sfi" type="text" id="su-last" placeholder="Last name">
+    </div>
+    <input class="sfi" type="email" id="su-email" placeholder="Email address">
+    <select class="sfi" id="su-school">
+      <option value="">Child's school (optional)</option>
+      <option>Holton Elementary</option>
+      <option>Westover Hills Elementary</option>
+      <option>Ginter Park Elementary</option>
+      <option>Bellevue Elementary</option>
+      <option>Oak Grove Elementary</option>
+      <option>Maybeury Elementary</option>
+      <option>Broad Rock Elementary</option>
+      <option>Other RPS Elementary</option>
+      <option>RPS Middle School</option>
+      <option>RPS High School</option>
+      <option>No children currently enrolled</option>
+    </select>
+    <div>
+      <button class="btn btn-w" onclick="handleSignup()">Join the Movement →</button>
+      <div class="fnote" style="margin-top:10px;">No spam. Unsubscribe anytime.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHARE BAR -->
+<div class="sharebar fade">
+  <div class="sblbl">Share</div>
+  <div class="sbs">
+    <a href="https://twitter.com/intent/tweet?text=Richmond+parents+pushing+RPS+on+screen+time.+%23PencilsUpRVA&url=https://pencilsuprichmond.org" target="_blank" class="sbtn">𝕏 Twitter</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https://pencilsuprichmond.org" target="_blank" class="sbtn">Facebook</a>
+    <a href="https://www.nextdoor.com" target="_blank" class="sbtn">Nextdoor</a>
+    <a href="mailto:?subject=RPS parents organizing on screen time&body=Takes 60 seconds: https://pencilsuprichmond.org" class="sbtn">Email</a>
+  </div>
+  <div class="copy-row">
+    <input class="copy-url" type="text" value="pencilsuprichmond.org" readonly>
+    <button class="sbtn" onclick="copyLink()" id="copy-btn">Copy Link</button>
+  </div>
+</div>
+
+<footer>
+  <div class="fbrand"><em>Pencils Up,</em> Richmond</div>
+  <div class="fnote-foot">Parent-led · Richmond, VA · #PencilsUpRVA · Not affiliated with RPS</div>
+  <div class="flinks">
+    <a href="#demands">Asks</a>
+    <a href="#stories">Stories</a>
+    <a href="#board">Board</a>
+    <a href="#signup">Updates</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Counter
+function animateCount(target, ms) {
+  const el = document.getElementById('sig-count');
+  let n = 0, step = target / (ms / 16);
+  const t = setInterval(() => {
+    n += step;
+    if (n >= target) { el.textContent = target.toLocaleString(); clearInterval(t); return; }
+    el.textContent = Math.floor(n).toLocaleString();
+  }, 16);
+}
+setTimeout(() => animateCount(47, 1000), 400);
+
+// Scroll fade
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+// Toast
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 2800);
+}
+
+// Tabs
+function switchCh(name, el) {
+  document.querySelectorAll('.ch').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('panel-' + name).classList.add('on');
+}
+
+// Story submit
+let storyN = 3;
+function submitStory() {
+  const text = document.getElementById('s-text').value.trim();
+  if (text.length < 15) { toast('Please write a bit more.'); return; }
+  const name = document.getElementById('s-name').value.trim() || 'Anonymous';
+  const school = document.getElementById('s-school').value.trim() || 'RPS';
+  const grid = document.getElementById('wall-grid');
+  const card = document.createElement('div');
+  card.className = 'wcard'; card.style.animation = 'fadeUp 0.35s ease';
+  card.innerHTML = `<div class="wtype"><span class="dot"></span> Written · Just now</div>
+    <p class="wtext">"${text.slice(0,200)}${text.length>200?'…':''}"</p>
+    <div class="wmeta">${name} · ${school}</div>`;
+  grid.prepend(card);
+  storyN++;
+  document.getElementById('wall-count').textContent = storyN + ' stories shared';
+  document.getElementById('write-form').innerHTML = `
+    <div style="grid-column:1/-1;background:var(--cream);border:2px solid var(--ink);padding:40px;text-align:center;">
+      <div style="font-size:32px;margin-bottom:10px;">✓</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px;">Story received. Thank you.</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;">We'll review and add it to the wall shortly.</div>
+    </div>`;
+  toast('Story submitted. Thank you.');
+}
+
+// Video
+function submitVideo() {
+  const link = document.getElementById('v-link').value.trim();
+  if (!link) { toast('Please paste a video link.'); return; }
+  toast('Link received — we\'ll be in touch!');
+  document.getElementById('v-link').value = '';
+}
+
+// Copy
+function copyLink() {
+  navigator.clipboard.writeText('https://pencilsuprichmond.org').then(() => {
+    document.getElementById('copy-btn').textContent = 'Copied!';
+    toast('Link copied!');
+    setTimeout(() => document.getElementById('copy-btn').textContent = 'Copy Link', 2400);
+  });
+}
+function copyTag(t) { navigator.clipboard.writeText(t).then(() => toast(t + ' copied!')); }
+
+// Signup
+function handleSignup() {
+  const first = document.getElementById('su-first').value.trim();
+  const email = document.getElementById('su-email').value.trim();
+  if (!first || !email) { toast('Name and email required.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Please enter a valid email.'); return; }
+  document.getElementById('signup-form').innerHTML = `
+    <div style="background:rgba(255,255,255,0.15);padding:32px;border:2px solid rgba(255,255,255,0.25);">
+      <div style="font-size:28px;margin-bottom:10px;">✓</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;color:#fff;font-weight:700;margin-bottom:6px;">You're in, ${first}.</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.55);letter-spacing:0.1em;">We'll only email when it matters.</div>
+    </div>`;
+  toast('Welcome. Now share with another RPS parent.');
+}
+</script>
+</body>
+</html>
